@@ -21,8 +21,8 @@ func main() {
 	OutputInterval := os.Getenv("INTERVAL")
 
 	// process config for safe I/O (masih bisa diakali dengan ../)
-	InputFilePath = fmt.Sprintf("test/%s", InputFilePath)
-	OutputFilePath = fmt.Sprintf("test/%s", OutputFilePath)
+	InputFilePath = fmt.Sprintf("test/input/%s", InputFilePath)
+	OutputFilePath = fmt.Sprintf("test/output/%s", OutputFilePath)
 	interval, err := strconv.Atoi(OutputInterval)
 	if err != nil {
 		panic(err)
