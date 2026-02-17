@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"strconv"
+	"time"
 
 	"github.com/dasarpemrograman/sudoqueen/src/board"
 	"github.com/dasarpemrograman/sudoqueen/src/strategy"
@@ -37,8 +38,10 @@ func main() {
 	strategy := strategy.Backtrack{}
 
 	newBoard := board.MakeBoard(scanned)
+
+	startTime := time.Now()
 	permutation := strategy.GetPlan(newBoard)
-	newBoard.Execute(permutation, OutputFilePath, interval)
+	newBoard.Execute(permutation, OutputFilePath, interval, startTime)
 
 }
 

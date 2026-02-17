@@ -116,9 +116,8 @@ func hasDiagonalCollision(row, col int, board *Board) bool {
 	return kiriatas || kiribawah || kananatas || kananbawah
 }
 
-func (b *Board) Execute(steps [][]Coordinate, OUTPUT_PATH string, OUTPUT_INTERVAL int) {
+func (b *Board) Execute(steps [][]Coordinate, OUTPUT_PATH string, OUTPUT_INTERVAL int, startTime time.Time) {
 	// Fungsi ini bersifat agnostik terhadap strategi dan hanya mengikuti steps (konfigurasi queen) yang diterima
-	start := time.Now()
 
 	for idx, step := range steps {
 		state := b.placeQueens(step)
@@ -127,7 +126,7 @@ func (b *Board) Execute(steps [][]Coordinate, OUTPUT_PATH string, OUTPUT_INTERVA
 			fmt.Println()
 		}
 		if state.isSolved() {
-			elapsed := time.Since(start)
+			elapsed := time.Since(startTime)
 
 			// Output layar
 			screen_out := fmt.Sprintf("%s\n", state.String())
