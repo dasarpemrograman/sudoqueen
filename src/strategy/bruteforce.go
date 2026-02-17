@@ -2,9 +2,9 @@ package strategy
 
 import "github.com/dasarpemrograman/sudoqueen/src/board"
 
-type Backtrack struct{}
+type BruteForce struct{}
 
-func (b *Backtrack) GetPlan(bo board.Board) [][]board.Coordinate {
+func (b *BruteForce) GetPlan(bo board.Board) [][]board.Coordinate {
 	// Diadaptasi dari algoritma permutasi buku Guide to Competitive Programming oleh Laaksonen
 	// A. Laaksonen, Guide to competitive programming: learning and improving algorithms through contests, Third edition. Cham: Springer Nature Switzerland, 2024.
 	var permutations [][](board.Coordinate)

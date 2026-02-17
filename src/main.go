@@ -44,7 +44,7 @@ func main() {
 	}
 
 	// strategy can be changed, just add a new one that implements the interface
-	strategy := strategy.Backtrack{}
+	strategy := strategy.BruteForce{}
 
 	newBoard := board.MakeBoard(scanned)
 
