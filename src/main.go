@@ -2,6 +2,7 @@ package main
 
 import (
 	"bufio"
+	"errors"
 	"fmt"
 	"os"
 	"strconv"
@@ -23,13 +24,13 @@ func main() {
 	OutputFilePath = fmt.Sprintf("test/%s", OutputFilePath)
 	interval, err := strconv.Atoi(OutputInterval)
 	if err != nil {
-		return
+		panic(err)
 	}
 
 	// read input file
 	scanned, err := getFromInput(InputFilePath)
 	if err != nil {
-		return
+		panic(err)
 	}
 
 	// strategy can be changed, just add a new one that implements the interface
@@ -51,6 +52,10 @@ func getFromInput(filepath string) ([]string, error) {
 
 	for scanner.Scan() {
 		scanned = append(scanned, scanner.Text())
+	}
+
+	if len(scanned) == 0 {
+		return nil, errors.New("Empty file")
 	}
 
 	return scanned, nil

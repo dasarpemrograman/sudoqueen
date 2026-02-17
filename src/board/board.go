@@ -44,6 +44,9 @@ func MakeBoard(scannedBoard []string) Board {
 				zone:  col,
 				queen: false})
 		}
+		if len(rows) != len(scannedBoard) {
+			panic("Board is not NxN")
+		}
 		squares = append(squares, rows)
 		N = row_idx
 	}
