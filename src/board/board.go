@@ -33,6 +33,7 @@ type BoardState Board
 
 func MakeBoard(scannedBoard []string) Board {
 	var squares [][]Square
+	zoneCount := make(map[rune]int)
 	N := 0
 	for row_idx, row := range scannedBoard {
 		var rows []Square
@@ -43,12 +44,16 @@ func MakeBoard(scannedBoard []string) Board {
 					Row: row_idx},
 				zone:  col,
 				queen: false})
+			zoneCount[col] = zoneCount[col] + 1
 		}
 		if len(rows) != len(scannedBoard) {
 			panic("Board is not NxN")
 		}
 		squares = append(squares, rows)
 		N = row_idx
+	}
+	if len(zoneCount) != N+1 {
+		panic("Board doesn't have the correct amount of zones")
 	}
 	b := Board{N: N + 1, squares: squares}
 	return b
