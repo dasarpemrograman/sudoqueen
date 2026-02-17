@@ -1,0 +1,4 @@
+# exclude file tanpa ekstensi (file binary)
+*
+!*.*
+!*/
