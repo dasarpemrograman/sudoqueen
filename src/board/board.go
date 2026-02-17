@@ -158,6 +158,7 @@ func (b *Board) Execute(steps [][]Coordinate, OUTPUT_PATH string, OUTPUT_INTERVA
 			return
 		}
 	}
+	fmt.Println("Solusi tidak ditemukan.")
 }
 
 func (b BoardState) String() string {
