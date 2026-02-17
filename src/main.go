@@ -16,9 +16,18 @@ import (
 func main() {
 	// load config for enabling IO path and printing interval differences without rebuilding
 	godotenv.Load()
-	InputFilePath := os.Getenv("INPUT_FILENAME")
-	OutputFilePath := os.Getenv("OUTPUT_FILENAME")
-	OutputInterval := os.Getenv("INTERVAL")
+	InputFilePath, ok := os.LookupEnv("INPUT_FILENAME")
+	if !ok {
+		InputFilePath = "input.txt"
+	}
+	OutputFilePath, ok := os.LookupEnv("OUTPUT_FILENAME")
+	if !ok {
+		OutputFilePath = "output.txt"
+	}
+	OutputInterval, ok := os.LookupEnv("INTERVAL")
+	if !ok {
+		OutputInterval = "1000"
+	}
 
 	// process config for safe I/O (masih bisa diakali dengan ../)
 	InputFilePath = fmt.Sprintf("test/input/%s", InputFilePath)
