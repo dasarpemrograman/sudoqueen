@@ -131,7 +131,7 @@ func (b *Board) Execute(steps [][]Coordinate, OUTPUT_PATH string, OUTPUT_INTERVA
 
 			// Output layar
 			screen_out := fmt.Sprintf("%s\n", state.String())
-			waktu := fmt.Sprintf("Waktu pencarian: %v", elapsed)
+			waktu := fmt.Sprintf("Waktu pencarian: %d ms", elapsed.Milliseconds())
 			kasus := fmt.Sprintf("Banyak kasus yang ditinjau: %d kasus", idx+1)
 			prompt := "Apakah Anda ingin menyimpan solusi? (y jika Ya): "
 
