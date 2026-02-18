@@ -1,0 +1,7 @@
+panic: Board is not NxN
+
+goroutine 1 [running]:
+github.com/dasarpemrograman/sudoqueen/src/board.MakeBoard({0x51fa610e200, 0x7, 0x51fa6107f28?})
+	C:/Users/faiz/OneDrive/Documents/00 Inbox/sudoqueen/src/board/board.go:50 +0x398
+main.main()
+	C:/Users/faiz/OneDrive/Documents/00 Inbox/sudoqueen/src/main.go:49 +0x1f3
